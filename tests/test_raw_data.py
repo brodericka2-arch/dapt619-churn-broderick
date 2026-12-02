@@ -20,13 +20,27 @@ def test_customer_id_unique(raw):
 
 
 # step 1: ages are plausible
-# --
+# my code
+def test_age_is_plausible(raw):
+    invalid = ((raw["age"] < 18) | (raw["age"] > 100)).sum()
+    assert invalid == 0, f"{invalid} rows have ages outside 18-100"
 
 # step 2: charges make sense
-# --
+# my code
+def test_monthly_charges_nonnegative(raw):
+    invalid = (raw["monthly_charges"] < 0).sum()
+    assert invalid == 0, f"{invalid} rows have negative monthly charges"
 
 # step 3: category columns only contain the labels you expect (try @pytest.mark.parametrize)
-# --
+# my code
+def test_contract_type_valid(raw):
+    expected = {"Month-to-month", "One year", "Two year"}
+    invalid = (~raw["contract_type"].is_in(expected)).sum()
+    assert invalid == 0, f"{invalid} rows have invalid contract types"
 
 # step 4: your own idea
-# --
+# my code to check for inconsistencies in payment method labels
+def test_payment_method_valid(raw):
+    expected = {"Electronic check", "Mailed check", "Credit card", "Bank transfer"}
+    invalid = (~raw["payment_method"].is_in(expected)).sum()
+    assert invalid == 0, f"{invalid} rows have invalid payment methods"
