@@ -44,3 +44,8 @@ def test_payment_method_valid(raw):
     expected = {"Electronic check", "Mailed check", "Credit card", "Bank transfer"}
     invalid = (~raw["payment_method"].is_in(expected)).sum()
     assert invalid == 0, f"{invalid} rows have invalid payment methods"
+
+# step 5: check for missing total charges
+def test_total_charges_not_missing(raw):
+    missing = raw["total_charges"].null_count()
+    assert missing == 0, f"{missing} rows have missing total charges"        
