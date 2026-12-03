@@ -52,6 +52,13 @@ tests/test_raw_data.py::test_total_charges_not_missing FAILED
 ## 2. What drives churn?
 
 ### Churn rate by contract type
+
+| Contract type | Customers | Churn rate |
+|---|---:|---:|
+| Month-to-month | 1,638 | 43.9% |
+| One year | 742 | 14.8% |
+| Two year | 620 | 6.9% |
+
 There appears to be a clear relationship between contract length and customer churn. Month-to-month customers had the highest churn rate at 43.9%, while customers with on year contracts had a churn rate of 
 14.8% compared with the much lower 6.9% for customers with two-year contracts.
 
@@ -60,6 +67,12 @@ This suggests that month-to-month customers are at greater risk of churn and cou
 ### My question:
 I am interested in seeing if the type of internet service affects churn rate. So, does customer churn rate differ by type of internet service?
 
+| Internet service | Customers | Churn rate |
+|---|---:|---:|
+| Fiber optic | 1,286 | 43.5% |
+| No internet service | 624 | 19.1% |
+| DSL | 1,090 | 17.8% |
+
 The analysis showed that fiber optic customers had the highest churn rate at 43.5%, compared with 19.1% for customers without internet service and 17.8% for DSL customers.
 
 In this dataset, fiber optic customers were more than twice as likely to churn as DSL customers. This suggests that the retention team should investigate why fiber optic customers are leaving at higher rates. Potential factors could include pricing, service expectations, or contract terms, but further analysis is needed to see if these factors are contributing to the different churn rates.
@@ -67,7 +80,7 @@ In this dataset, fiber optic customers were more than twice as likely to churn a
 
 ### Lazy query plan
 
-paste .explain() output here:
+
 ```
 SORT BY [descending: [true]] [col("churn_rate")]
   AGGREGATE[maintain_order: false]
